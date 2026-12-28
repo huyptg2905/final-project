@@ -1,0 +1,1 @@
+// models.js – các lớp của ứng dụng
