@@ -32,6 +32,9 @@ const MAX_BAR_HEIGHT = 180;   // cột cao nhất = 180 px
 const deleteIdInput = document.getElementById("delete-id");
 const deleteButton = document.getElementById("btn-delete-id");
 const deleteMessage = document.getElementById("delete-message");
+
+// tự luyện 3
+const budgetInput = document.getElementById("budget");
 // ===== 2. DỮ LIỆU =====
 const wallet = new Wallet("Sinh viên");
 function loadSampleData() {
@@ -68,6 +71,17 @@ function renderSummary() {
             Math.round(totals[topIndex] / monthExpense * 100) + "%)";
     }
     // --- hết phần giai đoạn 5 ---
+    // --- Tự luyện 3: Ngân sách tháng ---
+    const budget = budgetInput.value === "" ? NaN : Number(budgetInput.value);
+
+    if (budgetInput.value !== "" && Number.isInteger(budget) && budget > 0) {
+
+        if (monthKey === "") {
+            text += "\n\nChọn một tháng ở phần Danh sách để theo dõi ngân sách.";
+        } else {
+            text += "\n\n" + getBudgetStatus(monthExpense, budget);
+        }
+    }
     summaryElement.textContent = text;
 }
 
@@ -222,6 +236,9 @@ deleteButton.addEventListener("click", function () {
             deleteMessage.textContent = "Không tìm thấy giao dịch #" + deleteId + ".";
     }
 });
+
+// Tự luyện 3: Ngân sách tháng
+budgetInput.addEventListener("input", renderAll);
 // ===== 5. KHỞI ĐỘNG =====
 loadSampleData();
 renderAll();
