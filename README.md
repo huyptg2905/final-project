@@ -7,3 +7,4 @@ Họ tên: Phan Trương Gia Huy  –  Lớp: hn-c1026l1-pf111
 # Giai đoạn 4: Thêm chức năng lọc và hiển thị thu chi theo thời gian. Thêm các lựa chọn lọc theo mới nhất, trễ nhất, theo giá tiền.
 # Giai đoạn 5: Thêm chức năng hiển thị tổng chi theo từng danh mục và vẽ biểu đồ.
 # Tự luyện 1: Xóa giao dịch theo mã. Giúp ta xóa những giao dịch mà ta mong muốn.
+# Tự luyện 2: Tìm kiếm nội dung. Thêm chức năng tìm kiếm.

@@ -16,6 +16,9 @@ const sortSelect = document.getElementById("sort");
 const clearFilterButton = document.getElementById("btn-clear-filter");
 const listElement = document.getElementById("list");
 
+// Tự luyện 2
+const searchInput = document.getElementById("searchInput");
+
 // Giai đoạn 5
 const canvas = document.getElementById("chart");
 const ctx = canvas.getContext("2d");
@@ -69,14 +72,16 @@ function renderSummary() {
 }
 
 // Giai đoạn 4: trả về MẢNG MỚI gồm các giao dịch khớp bộ lọc
-function filterTransactions(list, type, monthKey) {
+function filterTransactions(list, type, monthKey, keyword) {
     const result = [];
+    const normalizedKeyword = (keyword || "").trim().toLowerCase();
     for (const transaction of list) {
         const isTypeMatched = type === "all" ||
             (type === "expense" && transaction.isExpense()) ||
             (type === "income" && !transaction.isExpense());
         const isMonthMatched = monthKey === "" || getMonthKey(transaction.date) === monthKey;
-        if (isTypeMatched && isMonthMatched) {
+        const isKeywordMatched = transaction.title.toLowerCase().includes(normalizedKeyword);
+        if (isTypeMatched && isMonthMatched && isKeywordMatched) {
             result.push(transaction);
         }
     }
@@ -108,7 +113,7 @@ function sortTransactions(list, mode) {
 }
 // Giai đoạn 4
 function renderList() {
-    const filtered = filterTransactions(wallet.getTransactions(), filterTypeSelect.value, filterMonthInput.value);
+    const filtered = filterTransactions(wallet.getTransactions(), filterTypeSelect.value, filterMonthInput.value, searchInput.value);
     sortTransactions(filtered, sortSelect.value);
     if (filtered.length === 0) {
         listElement.textContent = "Không có giao dịch nào phù hợp.";
@@ -188,13 +193,15 @@ addButton.addEventListener("click", function () {
     }
 });
 
-// Giai đoạn 4
+// Giai đoạn 4 và tự luyện 2
 filterTypeSelect.addEventListener("change", renderAll);
 filterMonthInput.addEventListener("change", renderAll);
+searchInput.addEventListener("input", renderAll);
 sortSelect.addEventListener("change", renderAll);
 clearFilterButton.addEventListener("click", function () {
     filterTypeSelect.value = "all";
     filterMonthInput.value = "";
+    searchInput.value = "";
     sortSelect.value = "newest";
     renderAll();
 });
