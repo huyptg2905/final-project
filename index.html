@@ -91,12 +91,18 @@
                 <option value="amount-desc">Số tiền giảm dần</option>
                 <option value="amount-asc">Số tiền tăng dần</option>
             </select>
+            <button type="button" id="btn-clear-filter">Bỏ lọc</button>
+        </p>
+        <p>
+            <label for="searchInput">Tìm kiếm:</label>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm giao dịch...">
+        </p>
+        <p>
             <label for="delete-id">Mã cần xóa:</label>
             <input type="number" id="delete-id" min="1" step="1" placeholder="Nhập mã giao dịch">
             <button type="button" id="btn-delete-id">Xóa giao dịch</button>
-            <button type="button" id="btn-clear-filter">Bỏ lọc</button>
-        <p id="delete-message"></p>
         </p>
+        <p id="delete-message"></p>
         <pre id="list"></pre>
     </section>
     <section>
