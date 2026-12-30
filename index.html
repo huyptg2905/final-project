@@ -91,7 +91,11 @@
                 <option value="amount-desc">Số tiền giảm dần</option>
                 <option value="amount-asc">Số tiền tăng dần</option>
             </select>
+            <label for="delete-id">Mã cần xóa:</label>
+            <input type="number" id="delete-id" min="1" step="1" placeholder="Nhập mã giao dịch">
+            <button type="button" id="btn-delete-id">Xóa giao dịch</button>
             <button type="button" id="btn-clear-filter">Bỏ lọc</button>
+        <p id="delete-message"></p>
         </p>
         <pre id="list"></pre>
     </section>

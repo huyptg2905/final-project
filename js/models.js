@@ -114,4 +114,18 @@ class Wallet {
         }
         return totals;
     }
+
+    removeTransaction(id) {
+        const index = this.#transactions.findIndex(
+            transaction => transaction.id === id
+        );
+
+        if (index === -1) {
+            return false;
+        }
+
+        this.#transactions.splice(index, 1);
+
+        return true;
+    }
 }
