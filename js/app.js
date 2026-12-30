@@ -24,6 +24,11 @@ const BAR_GAP = 20;
 const CHART_LEFT = 30;
 const CHART_BOTTOM = 230;     // toạ độ y của trục ngang
 const MAX_BAR_HEIGHT = 180;   // cột cao nhất = 180 px
+
+// Tự luyện 1
+const deleteIdInput = document.getElementById("delete-id");
+const deleteButton = document.getElementById("btn-delete-id");
+const deleteMessage = document.getElementById("delete-message");
 // ===== 2. DỮ LIỆU =====
 const wallet = new Wallet("Sinh viên");
 function loadSampleData() {
@@ -192,6 +197,23 @@ clearFilterButton.addEventListener("click", function () {
     filterMonthInput.value = "";
     sortSelect.value = "newest";
     renderAll();
+});
+
+// Tự luyện 1
+deleteButton.addEventListener("click", function () {
+    const deleteId = Number(deleteIdInput.value);
+    if (!Number.isInteger(deleteId) || deleteId <= 0 || deleteIdInput.value.trim() === "")
+        deleteMessage.textContent = "Mã giao dịch phải là số nguyên dương";
+    else {
+        const idDeleted = wallet.removeTransaction(deleteId);
+        if (idDeleted) {
+            deleteMessage.textContent = "Đã xóa giao dịch #" + deleteId + ".";
+            deleteIdInput.value = "";
+            renderAll();
+        }
+        else
+            deleteMessage.textContent = "Không tìm thấy giao dịch #" + deleteId + ".";
+    }
 });
 // ===== 5. KHỞI ĐỘNG =====
 loadSampleData();
