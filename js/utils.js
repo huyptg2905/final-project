@@ -44,3 +44,19 @@ function validateTransaction(title, amount, category, date) {
     }
     return "";
 }
+
+function getBudgetStatus(spent, budget) {
+
+    const percent = Math.round(spent / budget * 100);
+    const remaining = budget - spent;
+    let status = "";
+
+    if (spent < budget * 0.8) {
+        status = "Trong ngân sách, còn " + formatMoney(remaining) + ".";
+    } else if (spent <= budget) {
+        status = "Chú ý: sắp hết ngân sách, còn " + formatMoney(remaining) + ".";
+    } else {
+        status = "CẢNH BÁO: đã vượt ngân sách " + formatMoney(Math.abs(remaining)) + ".";
+    }
+    return "Ngân sách: " + formatMoney(budget) + " – đã dùng " + percent + "%\n" + status;
+}
